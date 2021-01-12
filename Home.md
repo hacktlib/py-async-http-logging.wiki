@@ -13,7 +13,7 @@ The library was written to support logging in the [Hackt command line interface]
 6. [Anatomy of POST requests sent to the HTTP host](6.-Anatomy-of-POST-requests-send-to-the-HTTP-host)
 7. [Adding custom HTTP headers to requests](7.-Adding-custom-HTTP-headers-to-requests)
 8. [Logging extra fields](8.-Logging-extra-fields)
-9. Configuration Constants and Environment Variables
+9. [Configuration Constants and Environment Variables](9.-Configuration-Constants-and-Environment-Variables)
 
 
 ## Acknowledgement
