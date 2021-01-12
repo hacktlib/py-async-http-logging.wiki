@@ -2,13 +2,13 @@ Welcome to the Async HTTP Logging documentation.
 
 ## Sections
 
-1. [Basic usage instructions](Basic-Usage-Instructions)
-2. [Handler Class](Handler-Class)
-3. [HTTP Transport Class](HTTP-Transport-Class)
-4. [Formatter Class](Formatter-Class)
-5. [Local caching with SQLite](Local-caching-with-SQLite)
+1. [Basic usage instructions](1.-Basic-Usage-Instructions)
+2. [Handler Class](2.-Handler-Class)
+3. [HTTP Transport Class](3.-HTTP-Transport-Class)
+4. [Formatter Class](4.-Formatter-Class)
+5. [Local caching with SQLite](5.-Local-caching-with-SQLite)
 6. Anatomy of POST requests sent to the HTTP host
-7. [Adding custom HTTP headers to requests](Adding-custom-HTTP-headers-to-requests)
+7. [Adding custom HTTP headers to requests](7.-Adding-custom-HTTP-headers-to-requests)
 8. Logging extra fields
 9. Configuration Constants and Environment Variables
 
