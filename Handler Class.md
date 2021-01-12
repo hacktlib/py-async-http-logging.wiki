@@ -17,7 +17,7 @@ logger.info('Informational message...')
 logger.error('Ooops, something went wrong!')
 ```
 
-Log messages are cached locally[1] and delivered in batches to your host in POST requests[2].
+Log messages are cached locally<sup id="text-sqlite-cache">[[SQLite cache]](#footnote-sqlite-cache)</sup> and delivered in batches to your host in POST requests<sup id="text-post-request-anatomy">[[Request anatomy]](#footnote-post-request-anatomy)</sup>.
 
 
 ## API Reference: `http_logging.AsyncHttpHandler`
@@ -99,8 +99,8 @@ use_logging: bool = False,
 ### Methods
 
 
-[1]: Refer to [Local caching with SQLite](Local-Caching-with-SQLite)
+<sup id="footnote-sqlite-cache">[SQLite cache]</sup> Refer to [Local caching with SQLite](Local-Caching-with-SQLite) in the documentation [↩ back](#text-sqlite-cache)
 
-[2]: Refer to [Anatomy of POST requests sent to the HTTP host](Anatomy-of-POST-requests-sent-to-the-HTTP-host)
+<sup id="footnote-post-request-anatomy">[POST request anatomy]</sup> Refer to [Anatomy of POST requests sent to the HTTP host](Anatomy-of-POST-requests-sent-to-the-HTTP-host) in the documentation [↩ back](#text-post-request-anatomy)
 
-[3]: Refer to [Configuration Constants and Environment Variables](Configuration-Constants-and-Environment-Variables)
+<sup>3</sup>: Refer to [Configuration Constants and Environment Variables](Configuration-Constants-and-Environment-Variables)
