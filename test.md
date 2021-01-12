@@ -1,3 +1,0 @@
-# Test
-
-Testing a new page...
