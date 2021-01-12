@@ -94,9 +94,11 @@ Only the most relevant attributes are listed here. The `AsyncHttpHandler` Class 
 
     Whether host server's SSL certificate should be verified on each connection.
 
-- **`event_ttl`** (``) [_optional, defaults to_ ``]
+- **`event_ttl`** (`int`, _in seconds_) [_optional, defaults to_ `None`]
 
     Time-to-live (TTL) for messages that are waiting to be published. If a message is beyond it's TTL, it will be deleted from the cache and will not be published to the host. <sup>[[Python LogStash Async docs] ⧉](https://python-logstash-async.readthedocs.io/en/latest/config.html#options-for-configuring-the-log-handler)</sup>
+
+    If not supplied, log messages will never be deleted from cache.
 
 - **`enable`** (`bool`) [_optional, defaults to_ `True`]
 
@@ -105,8 +107,19 @@ Only the most relevant attributes are listed here. The `AsyncHttpHandler` Class 
 
 ### Methods
 
+- **`flush`** (_no args taken_)
+
+    Manualy send cached log messages to the host. For more info, please refer to [Trigger event flushing ⧉](https://python-logstash-async.readthedocs.io/en/latest/usage.html#trigger-event-flushing) in the Python LogStash Async documentation.
+
+- **`shutdown`** (_no args taken_)
+
+    Terminate the HTTP logging background thread and close the [requests session](https://2.python-requests.org/en/master/user/advanced/#session-objects).
+
+    You usually will not need to call this method. The library tears down resources automatically when your program exits. Use this only if you need to terminate the HTTP logging before your program ends.
 
 ---
+
+## Footnotes
 
 <sup name="footnote-sqlite-cache">[SQLite cache]</sup> Refer to [Local caching with SQLite](Local-Caching-with-SQLite) in the documentation [↩](#text-sqlite-cache)
 
