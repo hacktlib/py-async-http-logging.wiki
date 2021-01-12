@@ -1,6 +1,6 @@
 Async HTTP Logging caches your application log messages in a local SQLite database.
 
-This cache is cleaned up every few seconds<sup name="text-constants-flush-frequency">[[flush frequency]](#footnote-constants-flush-frequency)</sup> or when the number of log messages reaches a certain threshold<sup name="text-constants-cache-size-limit">[[cache size limit]](#footnote-constants-cache-size-limit)</sup>.
+This cache is cleaned up every few seconds<sup name="text-constants-flush-frequency">[[flush frequency]](#footnote-constants-flush-frequency)</sup> or when the number of log messages reaches a certain threshold<sup name="text-constants-cache-size-limit">[[cache size limit]](#footnote-constants-cache-size-limit)</sup>. Log messages are sent in batches to your host.
 
 Cached log messages not sent to the host (due to API downtime, for example) are kept in this local SQLite database.
 
