@@ -17,7 +17,7 @@ logger.info('Informational message...')
 logger.error('Ooops, something went wrong!')
 ```
 
-Log messages are cached locally[^1] and delivered in batches to your host in POST requests[^2].
+Log messages are cached locally[1] and delivered in batches to your host in POST requests[2].
 
 
 ## API Reference: `http_logging.AsyncHttpHandler`
@@ -44,7 +44,7 @@ Log messages are cached locally[^1] and delivered in batches to your host in POS
 
 - **`timeout`** (`int`, _in seconds_) [_optional, defaults to_ `5.0`]
 
-    Timeout limit for the HTTP connection to host. Optionally set with a constants or environment variable[^3].
+    Timeout limit for the HTTP connection to host. Optionally set with a constants or environment variable[3].
 
 - **`database_path`** (`str`) [_optional, defaults to_ ``]
 
@@ -99,8 +99,8 @@ use_logging: bool = False,
 ### Methods
 
 
-[^1]: Refer to [Local caching with SQLite](Local-Caching-with-SQLite)
+[1]: Refer to [Local caching with SQLite](Local-Caching-with-SQLite)
 
-[^2]: Refer to [Anatomy of POST requests sent to the HTTP host](Anatomy-of-POST-requests-sent-to-the-HTTP-host)
+[2]: Refer to [Anatomy of POST requests sent to the HTTP host](Anatomy-of-POST-requests-sent-to-the-HTTP-host)
 
-[^3]: Refer to [Configuration Constants and Environment Variables](Configuration-Constants-and-Environment-Variables)
+[3]: Refer to [Configuration Constants and Environment Variables](Configuration-Constants-and-Environment-Variables)
