@@ -78,7 +78,7 @@ Only the most relevant attributes are listed here. The `AsyncHttpHandler` Class 
 
     Whether host server's SSL certificate should be verified on each connection.
 
-- **`event_ttl`** (`int`, _in seconds_) [_optional, defaults to_ `None`]
+- <span name="AsyncHttpHandler.event_ttl">**`event_ttl`** (`int`, _in seconds_) [_optional, defaults to_ `None`]</span>
 
     Time-to-live (TTL) for messages that are waiting to be published. If a message is beyond it's TTL, it will be deleted from the cache and will not be published to the host. <sup>[[Python LogStash Async docs] ⧉](https://python-logstash-async.readthedocs.io/en/latest/config.html#options-for-configuring-the-log-handler)</sup>
 
