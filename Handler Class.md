@@ -66,25 +66,9 @@ Only the most relevant attributes are listed here. The `AsyncHttpHandler` Class 
 
 - **`custom_headers`** (`Callable`) [_optional, defaults to_ `None`]
 
-    Pass in a function or another Callable that returns a `Dict[str, str]` object representing custom HTTP Headers to add to the HTTP connection to the host when sending log messages.
-
-    This could be useful when you need to submit dynamic information on each request. Say you want to send an authorization token, which varies according to who is logged in your app:
-
-    ```python
-    def get_user_auth_token():
-        # Implement your logic here...
-        pass
-
-    def auth_header():
-        return {
-            'Authorization': f'Bearer: {get_user_auth_token()}',
-        }
-
-    handler = AsyncHttpHandler(
-        host='my-domain.com',
-        custom_headers=auth_header,
-    )
-    ```
+    Pass in a function (or another `Callable`) that returns a `Dict[str, str]` object. The result from this function will be appended to the default HTTP headers in requests sent to the host.
+    
+    For more information, please refer to [Adding custom HTTP headers to requests](Adding-custom-HTTP-headers-to-requests) in the documentation.
 
 - **`ssl_enable`** (`bool`) [_optional, defaults to_ `True`]
 
@@ -109,11 +93,13 @@ Only the most relevant attributes are listed here. The `AsyncHttpHandler` Class 
 
 - **`flush`** (_no args taken_)
 
-    Manualy send cached log messages to the host. For more info, please refer to [Trigger event flushing ⧉](https://python-logstash-async.readthedocs.io/en/latest/usage.html#trigger-event-flushing) in the Python LogStash Async documentation.
+    Manually send cached log messages to the host.
+    
+    For more info, please refer to [Trigger event flushing ⧉](https://python-logstash-async.readthedocs.io/en/latest/usage.html#trigger-event-flushing) in the Python LogStash Async documentation.
 
 - **`shutdown`** (_no args taken_)
 
-    Terminate the HTTP logging background thread and close the [requests session](https://2.python-requests.org/en/master/user/advanced/#session-objects).
+    Terminate the HTTP logging background thread and close the requests session object<sup name="text-requests-session-obj">[[requests session]](#footnote-requests-session-obj)</sup>.
 
     You usually will not need to call this method. The library tears down resources automatically when your program exits. Use this only if you need to terminate the HTTP logging before your program ends.
 
@@ -125,6 +111,6 @@ Only the most relevant attributes are listed here. The `AsyncHttpHandler` Class 
 
 <sup name="footnote-post-request-anatomy">[POST request anatomy]</sup> Refer to [Anatomy of POST requests sent to the HTTP host](Anatomy-of-POST-requests-sent-to-the-HTTP-host) in the documentation [↩](#text-post-request-anatomy)
 
-<sup name="footnote-env-vars">[Environment Variables]</sup>: Refer to [Configuration Constants and Environment Variables](Configuration-Constants-and-Environment-Variables) [↩](#text-env-vars)
+<sup name="footnote-env-vars">[Environment Variables]</sup>: Refer to [Configuration Constants and Environment Variables](Configuration-Constants-and-Environment-Variables) in the documentation [↩](#text-env-vars)
 
-<sup name="footnote-python-logstash-async-docs">
+<sup name="footnote-requests-session-obj">[requests session]</sup> Async HTTP Logging uses a [Session object](https://2.python-requests.org/en/master/user/advanced/#session-objects) from the Python [requests library](https://2.python-requests.org/en/master/) to handle HTTP connections [↩](#text-requests-session-obj)
