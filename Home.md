@@ -1,5 +1,8 @@
 Welcome to the Async HTTP Logging documentation.
 
+The library was written to support logging in the [Hackt command line interface](https://hackt.app/?utm_source=github&utm_medium=link&utm_campaign=oss-py-async-http-logging) and open sourced for anyone interested.
+
+
 ## Sections
 
 1. [Basic usage instructions](1.-Basic-Usage-Instructions)
