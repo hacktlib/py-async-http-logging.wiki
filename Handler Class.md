@@ -24,6 +24,8 @@ Log messages are cached locally<sup name="text-sqlite-cache">[[SQLite cache]](#f
 
 ### Attributes
 
+Only the most relevant attributes are listed here. The `AsyncHttpHandler` Class inherits from `logstash_async.AsyncronousLogstashHandler` Class ([understand more](Home#Acknowledgement)). For more info on all attributes supported, please refer to the <a href="https://python-logstash-async.readthedocs.io/en/latest/config.html#options-for-configuring-the-log-handler" target="_blank">Python LogStash Async docs ⧉</a>
+
 - **`host`** (`str`) [_required_]
 
     Provide the hostname where log messages should be delivered. E.g. `my-domain.com`. Do not provide a path or query strings, such as `my-domain.com/path?query=string`
@@ -42,65 +44,74 @@ Log messages are cached locally<sup name="text-sqlite-cache">[[SQLite cache]](#f
 
     Query strings to build HTTP connection URL. If `query_strings` are set to `{'foo': 'bar', 'hello': 'world'}`, for example, the URL will be: `my-domain.com?foo=bar&hello=world`.
 
-- **`timeout`** (`int`, _in seconds_) [_optional, defaults to_ `5.0`]
+- **`timeout`** (`float`, _in seconds_) [_optional, defaults to_ `5.0`]
 
-    Timeout limit for the HTTP connection to host. Optionally set with a constants or environment variable[3].
+    Timeout limit for the HTTP connection to host. Optionally configure with the `ASYNC_LOG_TIMEOUT` environment variable<sup name="text-env-vars">[[Environment Variables]](#footnote-env-vars)</sup>.
 
-- **`database_path`** (`str`) [_optional, defaults to_ ``]
+- **`database_path`** (`str`) [_optional, defaults to_ `'logging-cache.db'`]
 
-    .
+    Path for the local SQLite database file that stores log messages cache. Optionally configure with the `ASYNC_LOG_DATABASE_PATH` environment variable<sup name="text-env-vars">[[Environment Variables]](#footnote-env-vars)</sup>.
 
-- **``** (``) [_optional, defaults to_ ``]
+- **`transport`** ([`http_logging.AsyncHttpTransport`](HTTP-Transport-Class)) [_optional, defaults to_ [`http_logging.AsyncHttpTransport(...)`](HTTP-Transport-Class)]
 
-    .
+    HTTP Transport object. Usually you won't need to set this attribute. If not provided, the `AsyncHttpTransport` Class is instantiated with the arguments passed to the `AsyncHttpHandler` Class.
 
-- **``** (``) [_optional, defaults to_ ``]
+    For more details, please refer to the [HTTP Transport Class](HTTP-Transport-Class) documentation.
 
-    .
+- **`formatter`** ([`http_logging.HttpLogFormatter()`](HTTP-Formatter-Class)) [_optional, defaults to_ [`http_logging.HttpLogFormatter()`](HTTP-Formatter-Class)]
 
-- **``** (``) [_optional, defaults to_ ``]
+    Customize how log messages are formatted before sending to the host. If not provided, the `HttpLogFormatter` Class is instantiated with its default attribute values.
 
-    .
+    For more details, please refer to the [HTTP Formatter Class](HTTP-Formatter-Class) documentation.
 
-- **``** (``) [_optional, defaults to_ ``]
+- **`custom_headers`** (`Callable`) [_optional, defaults to_ `None`]
 
-    .
+    Pass in a function or another Callable that returns a `Dict[str, str]` object representing custom HTTP Headers to add to the HTTP connection to the host when sending log messages.
 
-- **``** (``) [_optional, defaults to_ ``]
+    This could be useful when you need to submit dynamic information on each request. Say you want to send an authorization token, which varies according to who is logged in your app:
 
-    .
+    ```python
+    def get_user_auth_token():
+        # Implement your logic here...
+        pass
 
-- **``** (``) [_optional, defaults to_ ``]
+    def auth_header():
+        return {
+            'Authorization': f'Bearer: {get_user_auth_token()}',
+        }
 
-    .
+    handler = AsyncHttpHandler(
+        host='my-domain.com',
+        custom_headers=auth_header,
+    )
+    ```
 
-- **``** (``) [_optional, defaults to_ ``]
+- **`ssl_enable`** (`bool`) [_optional, defaults to_ `True`]
 
-    .
+    Whether SSL should be enabled for the connection to your host.
 
-- **``** (``) [_optional, defaults to_ ``]
+- **`ssl_verify`** (`bool`) [_optional, defaults to_ `True`]
 
-    .
+    Whether host server's SSL certificate should be verified on each connection.
 
-transport: Transport = None,
-formatter: logging.Formatter = None,
-custom_headers: Callable = None,
-ssl_enable: bool = True,
-ssl_verify: bool = True,
-keyfile=None,
-certfile=None,
-ca_certs=None,
-enable: bool = True,
-event_ttl: int = None,
-encoding: str = ENCODING,
-use_logging: bool = False,
+- **`event_ttl`** (``) [_optional, defaults to_ ``]
+
+    Time-to-live (TTL) for messages that are waiting to be published. If a message is beyond it's TTL, it will be deleted from the cache and will not be published to the host. <sup>[[Python LogStash Async docs] ⧉](https://python-logstash-async.readthedocs.io/en/latest/config.html#options-for-configuring-the-log-handler)</sup>
+
+- **`enable`** (`bool`) [_optional, defaults to_ `True`]
+
+    Optionally set to `False` in order to disable HTTP logging in local testing/debugging tasks, for example.
 
 
 ### Methods
 
 
-<sup name="footnote-sqlite-cache">[SQLite cache]</sup> Refer to [Local caching with SQLite](Local-Caching-with-SQLite) in the documentation [↩ back](#text-sqlite-cache)
+---
 
-<sup name="footnote-post-request-anatomy">[POST request anatomy]</sup> Refer to [Anatomy of POST requests sent to the HTTP host](Anatomy-of-POST-requests-sent-to-the-HTTP-host) in the documentation [↩ back](#text-post-request-anatomy)
+<sup name="footnote-sqlite-cache">[SQLite cache]</sup> Refer to [Local caching with SQLite](Local-Caching-with-SQLite) in the documentation [↩](#text-sqlite-cache)
 
-<sup>3</sup>: Refer to [Configuration Constants and Environment Variables](Configuration-Constants-and-Environment-Variables)
+<sup name="footnote-post-request-anatomy">[POST request anatomy]</sup> Refer to [Anatomy of POST requests sent to the HTTP host](Anatomy-of-POST-requests-sent-to-the-HTTP-host) in the documentation [↩](#text-post-request-anatomy)
+
+<sup name="footnote-env-vars">[Environment Variables]</sup>: Refer to [Configuration Constants and Environment Variables](Configuration-Constants-and-Environment-Variables) [↩](#text-env-vars)
+
+<sup name="footnote-python-logstash-async-docs">

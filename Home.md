@@ -4,10 +4,26 @@ Welcome to the Async HTTP Logging documentation.
 
 1. [Basic usage instructions](Basic-Usage-Instructions)
 1. [Handler Class](Handler-Class)
-1. HTTP Transport Class
-1. Formatter Class
+1. [HTTP Transport Class](HTTP-Transport-Class)
+1. [Formatter Class](Formatter-Class)
 1. Local caching with SQLite
 1. Anatomy of POST requests sent to the HTTP host
 1. Adding custom HTTP headers to requests
 1. Logging extra fields
 1. Configuration Constants and Environment Variables
+
+
+## Acknowledgement
+
+**Async HTTP Logging** is almost entirely based on the [_Python LogStash Async_](https://python-logstash-async.readthedocs.io/en/latest/) library.
+
+**Async HTTP Logging** consists basically of three Classes ([Handler](Handler-Class), [HTTP Transport](HTTP-Transport-Class), [Formatter](Formatter-Class)) that wrap over the ones in _Python LogStash Async_.
+
+We liked the approach used in _Python LogStash Async_, namely:
+
+* Keeping log messages in a local cache using a SQLite database
+* Sending log messages in batches
+* Controlling time-to-live and timeout settings
+* Customizing log messages, taking [extra fields from logging methods](https://docs.python.org/3/library/logging.html#logging.debug) and enriching with [LogRecord attributes](https://docs.python.org/3/library/logging.html#logrecord-attributes)
+
+Although it's a great service, we didn't enjoy being limited to [Elastic LogStash](https://www.elastic.co/logstash). Async HTTP Logging is a transformation to a library agnostic to backend stack. To use it, you only need an HTTP API that accepts POST requests configured at your desired hostname.
