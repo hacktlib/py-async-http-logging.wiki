@@ -17,7 +17,7 @@ Welcome to the Async HTTP Logging documentation.
 
 **Async HTTP Logging** is almost entirely based on the [_Python LogStash Async_](https://python-logstash-async.readthedocs.io/en/latest/) library.
 
-**Async HTTP Logging** consists basically of three Classes ([Handler](Handler-Class), [HTTP Transport](HTTP-Transport-Class), [Formatter](Formatter-Class)) that wrap over the ones in _Python LogStash Async_.
+**Async HTTP Logging** consists basically of three Classes ([Handler](Handler-Class), [HTTP Transport](3.-HTTP-Transport-Class), [Formatter](Formatter-Class)) that wrap over the ones in _Python LogStash Async_.
 
 We liked the approach used in _Python LogStash Async_, namely:
 
