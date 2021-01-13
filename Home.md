@@ -1,7 +1,14 @@
 Welcome to the Async HTTP Logging documentation.
 
-The library was written to support logging in the [Hackt command line interface](https://hackt.app/?utm_source=github&utm_medium=link&utm_campaign=oss-py-async-http-logging) and open sourced for anyone interested.
+The library was written for [Hackt CLI](https://hackt.app/?utm_source=github&utm_medium=link&utm_campaign=oss-py-async-http-logging) and open sourced for anyone interested.
 
+![Test Coverage](https://raw.githubusercontent.com/hacktlib/py-async-http-logging/main/coverage.svg)
+[![PyPI](https://img.shields.io/pypi/v/http_logging)](https://pypi.org/project/http_logging/)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+[![Requirements Status](https://requires.io/github/hacktlib/py-async-http-logging/requirements.svg?branch=main)](https://requires.io/github/hacktlib/py-async-http-logging/requirements/?branch=main)
+[![Code Style](https://img.shields.io/badge/code%20style-PEP8-lightgrey)](https://github.com/hhatto/autopep8/)
+[![Code Formatter](https://img.shields.io/badge/formatter-autopep8-lightgrey)](https://github.com/hhatto/autopep8/)
+[![Test Framework](https://img.shields.io/badge/testing-pytest-lightgrey)](https://github.com/pytest-dev/pytest/)
 
 ## Sections
 
