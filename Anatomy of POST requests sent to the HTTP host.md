@@ -58,4 +58,4 @@ logger.info('Some message', extra={'foo': 'bar'})
 
 # Footnotes
 
-<sup name="footnote-extra-arg">[extra arg]</sup> Please refer to [Logging extra fields](8.-Logging-extra-fields) in the documentation [↩](#text-extra-arg)
+<sup name="footnote-extra-arg">[extra arg]</sup> Please refer to [Logging extra fields](Logging-extra-fields) in the documentation [↩](#text-extra-arg)

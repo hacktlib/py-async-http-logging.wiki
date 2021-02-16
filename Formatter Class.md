@@ -51,6 +51,6 @@ Alternatively, take a look at our own [`http_logging.HttpLogFormatter.build_log_
 
 <sup name="footnote-logstash-inheritance">[about LogStash inheritance]</sup> Read more about [why we inherit from Python LogStash Async](Home#Acknowledgement) in our documentation [↩](#text-logstash-inheritance)
 
-<sup name="footnote-log-messages-anatomy">[log message anatomy]</sup> Please refer to [Anatomy of POST requests sent to the HTTP host](6.-Anatomy-of-POST-requests-send-to-the-HTTP-host) in the documentation. [↩](#text-log-messages-anatomy)
+<sup name="footnote-log-messages-anatomy">[log message anatomy]</sup> Please refer to [Anatomy of POST requests sent to the HTTP host](Anatomy-of-POST-requests-send-to-the-HTTP-host) in the documentation. [↩](#text-log-messages-anatomy)
 
-<sup name="footnote-extra-arg">[extra arg]</sup> Please refer to [Logging extra fields](8.-Logging-extra-fields) in the documentation for more info. [↩](#text-extra-arg)
+<sup name="footnote-extra-arg">[extra arg]</sup> Please refer to [Logging extra fields](Logging-extra-fields) in the documentation for more info. [↩](#text-extra-arg)

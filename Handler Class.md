@@ -48,11 +48,11 @@ Only the most relevant attributes are listed here. The `AsyncHttpHandler` Class 
 
     Path for the local SQLite database file that stores log messages cache. Optionally configure with the `ASYNC_LOG_DATABASE_PATH` environment variable<sup name="text-env-vars">[[Environment Variables]](#footnote-env-vars)</sup>.
 
-- <span name="AsyncHttpHandler.transport">**`transport`** ([`http_logging.AsyncHttpTransport`](3.-HTTP-Transport-Class)) [_optional, defaults to_ [`http_logging.AsyncHttpTransport(...)`](3.-HTTP-Transport-Class)]</span>
+- <span name="AsyncHttpHandler.transport">**`transport`** ([`http_logging.AsyncHttpTransport`](HTTP-Transport-Class)) [_optional, defaults to_ [`http_logging.AsyncHttpTransport(...)`](HTTP-Transport-Class)]</span>
 
     HTTP Transport object. Usually you won't need to set this attribute. If not provided, the `AsyncHttpTransport` Class is instantiated with the arguments passed to the `AsyncHttpHandler` Class.
 
-    For more details, please refer to the [HTTP Transport Class](3.-HTTP-Transport-Class) documentation.
+    For more details, please refer to the [HTTP Transport Class](HTTP-Transport-Class) documentation.
 
 - **`formatter`** ([`http_logging.HttpLogFormatter()`](4.-HTTP-Formatter-Class)) [_optional, defaults to_ [`http_logging.HttpLogFormatter()`](4.-HTTP-Formatter-Class)]
 
@@ -64,7 +64,7 @@ Only the most relevant attributes are listed here. The `AsyncHttpHandler` Class 
 
     Pass in a function (or another `Callable`) that returns a `Dict[str, str]` object. The result from this function will be appended to the default HTTP headers in requests sent to the host.
     
-    For more information, please refer to [Adding custom HTTP headers to requests](7.-Adding-custom-HTTP-headers-to-requests) in the documentation.
+    For more information, please refer to [Adding custom HTTP headers to requests](Adding-custom-HTTP-headers-to-requests) in the documentation.
 
 - **`ssl_enable`** (`bool`) [_optional, defaults to_ `True`]
 
@@ -103,10 +103,10 @@ Only the most relevant attributes are listed here. The `AsyncHttpHandler` Class 
 
 ## Footnotes
 
-<sup name="footnote-sqlite-cache">[SQLite cache]</sup> Refer to [Local caching with SQLite](5.-Local-Caching-with-SQLite) in the documentation [↩](#text-sqlite-cache)
+<sup name="footnote-sqlite-cache">[SQLite cache]</sup> Refer to [Local caching with SQLite](Local-caching-with-SQLite) in the documentation [↩](#text-sqlite-cache)
 
 <sup name="footnote-post-request-anatomy">[POST request anatomy]</sup> Refer to [Anatomy of POST requests sent to the HTTP host](6.-Anatomy-of-POST-requests-sent-to-the-HTTP-host) in the documentation [↩](#text-post-request-anatomy)
 
-<sup name="footnote-env-vars">[Environment Variables]</sup>: Refer to [Configuration Constants and Environment Variables](9.-Configuration-Constants-and-Environment-Variables) in the documentation [↩](#text-env-vars)
+<sup name="footnote-env-vars">[Environment Variables]</sup>: Refer to [Configuration Constants and Environment Variables](Configuration-Constants-and-Environment-Variables) in the documentation [↩](#text-env-vars)
 
 <sup name="footnote-requests-session-obj">[requests session]</sup> Async HTTP Logging uses a [Session object](https://2.python-requests.org/en/master/user/advanced/#session-objects) from the Python [requests library](https://2.python-requests.org/en/master/) to handle HTTP connections [↩](#text-requests-session-obj)

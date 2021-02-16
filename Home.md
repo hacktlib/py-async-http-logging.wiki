@@ -22,22 +22,22 @@ The library was written for [Hackt CLI](https://hackt.app/?utm_source=github&utm
 
 ## Sections
 
-1. [Basic usage instructions](1.-Basic-Usage-Instructions)
-2. [Handler Class](2.-Handler-Class)
-3. [HTTP Transport Class](3.-HTTP-Transport-Class)
-4. [Formatter Class](4.-Formatter-Class)
-5. [Local caching with SQLite](5.-Local-caching-with-SQLite)
-6. [Anatomy of POST requests sent to the HTTP host](6.-Anatomy-of-POST-requests-send-to-the-HTTP-host)
-7. [Adding custom HTTP headers to requests](7.-Adding-custom-HTTP-headers-to-requests)
-8. [Logging extra fields](8.-Logging-extra-fields)
-9. [Configuration Constants and Environment Variables](9.-Configuration-Constants-and-Environment-Variables)
+1. [Basic usage instructions](Basic-Usage-Instructions)
+2. [Handler Class](Handler-Class)
+3. [HTTP Transport Class](HTTP-Transport-Class)
+4. [Formatter Class](Formatter-Class)
+5. [Local caching with SQLite](Local-caching-with-SQLite)
+6. [Anatomy of POST requests sent to the HTTP host](Anatomy-of-POST-requests-send-to-the-HTTP-host)
+7. [Adding custom HTTP headers to requests](Adding-custom-HTTP-headers-to-requests)
+8. [Logging extra fields](Logging-extra-fields)
+9. [Configuration Constants and Environment Variables](Configuration-Constants-and-Environment-Variables)
 
 
 ## Acknowledgement
 
 **Async HTTP Logging** is almost entirely based on the [_Python LogStash Async_](https://python-logstash-async.readthedocs.io/en/latest/) library.
 
-**Async HTTP Logging** consists basically of three Classes ([Handler](Handler-Class), [HTTP Transport](3.-HTTP-Transport-Class), [Formatter](Formatter-Class)) that wrap over the ones in _Python LogStash Async_.
+**Async HTTP Logging** consists basically of three Classes ([Handler](Handler-Class), [HTTP Transport](HTTP-Transport-Class), [Formatter](Formatter-Class)) that wrap over the ones in _Python LogStash Async_.
 
 We liked the approach used in _Python LogStash Async_, namely:
 
